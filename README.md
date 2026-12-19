@@ -64,7 +64,10 @@ sh scripts/go.sh run ./cmd/elhkpn-fetch
 
 Default hanya memeriksa akses halaman awal. Search portal memerlukan CAPTCHA;
 script tidak bypass login/CAPTCHA atau mengklaim bisa mengambil seluruh katalog.
-Untuk URL pengumuman HTML publik yang diketahui atau HTML tersimpan dari alur normal,
+Satu PDF KPK resmi di Bawaslu telah berhasil di-fetch dan dibandingkan dengan sumber;
+lihat [hasil uji nyata](docs/ELHKPN_REAL_REPORT_TEST.md). PDF memerlukan Poppler
+`pdftotext` tepercaya, dengan `-format pdf` atau input offline `-pdf` eksplisit.
+Untuk URL pengumuman publik yang diketahui atau file tersimpan dari alur normal,
 gunakan [panduan fetch](docs/ELHKPN_FETCH.md). Dry-run default; `-save -out` hanya
 menulis kandidat lokal yang masih memerlukan review, bukan menambah data website.
 

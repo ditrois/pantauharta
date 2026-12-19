@@ -2,6 +2,24 @@
 
 Issue induk: https://github.com/ditrois/general/issues/363
 
+## Update: satu PDF KPK nyata berhasil
+
+Jalur HTML awal tidak cukup untuk unduhan normal yang berupa PDF. Ditambahkan
+format PDF eksplisit dengan Poppler, timeout/batas ukuran, text-layer hash terpisah,
+dan allowlist satu PDF resmi Bawaslu (bukan izin crawl seluruh situs pemerintah).
+
+- Fetch anonim CLI, ekstraksi, staging 0600 dan readback **berhasil** untuk dokumen
+  asli 3 halaman Gunawan Suswantoro / NHK 458063 / Periodik 2019.
+- Identitas, jenis/tahun/tanggal, keenam kategori, subtotal, utang dan total bersih
+  cocok dengan inspeksi rendering halaman 1–2 dan nilai katalog reviewed.
+- 120 test/subtest pass, 0 gagal; `scripts/check.sh` lulus (race, vet, catalogue
+  dry-run, CGO-free build). Build terbaru dan no-overwrite diuji pada PDF nyata.
+- Dua hash PDF (fetch CLI dan unduhan terpisah) identik. `----` tetap null.
+- Tidak menambahkan laporan yang sama ke katalog, tidak mengganti histori/source,
+  tidak memberi reviewedAt otomatis dan tidak mengubah deployment/noindex.
+- Uji ini tidak membuktikan pencarian HTML portal atau fetch nasional bekerja.
+  Detail angka, hash, metode dan batasan: [hasil uji nyata](ELHKPN_REAL_REPORT_TEST.md).
+
 ## Update: fetcher e-LHKPN
 
 - `cmd/elhkpn-fetch`: GET anonim satu URL HTML publik eksplisit atau parse file

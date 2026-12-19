@@ -59,7 +59,7 @@ func TestCLICandidateDryRunAndSave(t *testing.T) {
 }
 
 func TestCLIRejectsBeforeNetwork(t *testing.T) {
-	for _, args := range [][]string{{"-html", "report.html"}, {"-save"}, {"-out", "out.json"}, {"unexpected"}, {"-url", "http://example.com"}, {"-url", "https://elhkpn.kpk.go.id/portal/user/login", "-html", "/nonexistent/file"}} {
+	for _, args := range [][]string{{"-html", "report.html"}, {"-pdf", "report.pdf"}, {"-html", "a", "-pdf", "b", "-url", "https://elhkpn.kpk.go.id/portal/user/PreviewAnnoun/FIXTURE"}, {"-format", "other"}, {"-format", "pdf"}, {"-save"}, {"-out", "out.json"}, {"unexpected"}, {"-url", "http://example.com"}, {"-url", "https://elhkpn.kpk.go.id/portal/user/login", "-html", "/nonexistent/file"}} {
 		var out, err bytes.Buffer
 		if code := run(args, &out, &err); code != 1 {
 			t.Fatalf("args=%v code=%d out=%s err=%s", args, code, &out, &err)

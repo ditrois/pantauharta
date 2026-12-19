@@ -34,17 +34,19 @@ type Candidate struct {
 	SourceLocator string             `json:"sourceLocator"`
 }
 type Result struct {
-	Schema         string      `json:"schema"`
-	State          string      `json:"state"`
-	Reason         string      `json:"reason,omitempty"`
-	SourceURL      string      `json:"sourceUrl"`
-	ProcessedAt    string      `json:"processedAt"`
-	FetchedAt      string      `json:"fetchedAt,omitempty"`
-	Acquisition    string      `json:"acquisition"`
-	SHA256         string      `json:"contentSha256,omitempty"`
-	Coverage       string      `json:"coverage"`
-	RequiresReview bool        `json:"requiresReview"`
-	Candidates     []Candidate `json:"candidates"`
+	Schema              string      `json:"schema"`
+	State               string      `json:"state"`
+	Reason              string      `json:"reason,omitempty"`
+	SourceURL           string      `json:"sourceUrl"`
+	ProcessedAt         string      `json:"processedAt"`
+	FetchedAt           string      `json:"fetchedAt,omitempty"`
+	Acquisition         string      `json:"acquisition"`
+	SHA256              string      `json:"contentSha256,omitempty"`
+	ExtractedTextSHA256 string      `json:"extractedTextSha256,omitempty"`
+	ExtractionMethod    string      `json:"extractionMethod,omitempty"`
+	Coverage            string      `json:"coverage"`
+	RequiresReview      bool        `json:"requiresReview"`
+	Candidates          []Candidate `json:"candidates"`
 }
 
 var headerPattern = regexp.MustCompile(`(?i)Tanggal[ \t]+Penyampaian[ \t]*/[ \t]*Jenis[ \t]+Laporan[ \t]*-[ \t]*Tahun[ \t]*:[ \t]*([^\)\n]+)`)
