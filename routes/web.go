@@ -19,7 +19,7 @@ func Web(r *routing.Router, _ *config.Config) {
 	r.Get("/robots.txt", handlers.Robots)
 	r.Get("/sitemap.xml", handlers.Sitemap)
 	r.Get("/healthz", func(*web.Request) *web.Response {
-		return web.JSON(map[string]string{"status": "ok", "mode": "local-pilot", "framework": "Laravel Go"})
+		return web.JSON(map[string]string{"status": "ok", "mode": "pilot", "framework": "Laravel Go"})
 	})
 	r.Fallback(handlers.NotFound)
 }
