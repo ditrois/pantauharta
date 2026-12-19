@@ -2,6 +2,33 @@
 
 Issue induk: https://github.com/ditrois/general/issues/363
 
+## Update: fetcher e-LHKPN
+
+- `cmd/elhkpn-fetch`: GET anonim satu URL HTML publik eksplisit atau parse file
+  HTML offline dari alur akses normal. Dry-run default; output kandidat eksklusif
+  0600 dengan readback hanya pada `-save -out`, tidak pernah langsung impor katalog.
+- Total **108 test/subtest pass, 0 gagal**, termasuk 52 tambahan untuk fetch/parser/
+  CLI/staging. `sh scripts/check.sh` (race, vet, importer dry-run, CGO-free build)
+  lulus. CLI standalone build dan `-help` lulus.
+- Fixture sintetis memverifikasi NHK, header/tanggal/tahun, enam kategori, null vs
+  nol, integer >float precision, net negatif dan konflik aritmetika. Missing debt,
+  blank/template, dua laporan, missing identity dan format ambigu ditahan.
+- Transport HTTP palsu memverifikasi no auth/cookies, redirect guard, content-type,
+  limit 4 MiB, HTTP error dan penghentian 401/403/429 tanpa retry. CLI dry-run tidak
+  membuat file; blocked save tidak menulis; kandidat tidak mempunyai reviewedAt.
+- Inspeksi awal GET landing berhasil, menunjukkan search dengan reCAPTCHA. Namun
+  smoke CLI berikutnya untuk landing dan satu URL preview terindeks keduanya
+  **timeout TCP** dari Mac ini (exit 1); cek curl terpisah timeout 25 detik/status000.
+  Bukan sukses ingest. Tidak mencoba POST pencarian, timer, login atau bypass.
+- Web search menampilkan preview placeholder dengan identitas `-` dan total0;
+  penolakan placeholder diuji dengan fixture, bukan mengklaim positive end-to-end
+  pada laporan nyata. Masih perlu dokumen HTML publik lengkap melalui alur sah.
+- `data/catalog.json` sama dengan HEAD, Git blob
+  `7c274e48c2572370332056f3044b274f5a846445`; importer tetap 0 tambahan,
+  1 pejabat/1 laporan. Local `/healthz` tetap ok / Laravel Go / local-pilot.
+- Tidak menyimpan raw HTML portal/token/cookies, tidak mengubah website/deploy,
+  tidak menutup issue induk. Lihat [panduan dan batasan](ELHKPN_FETCH.md).
+
 ## Update: Laravel Go, SEO dan desain
 
 Keputusan sesudah verifikasi awal: migrasikan ke framework resmi Laravel for Go,

@@ -56,6 +56,18 @@ periode/isi ditolak tanpa overwrite histori. Rebuild/restart setelah commit data
 reviewed karena snapshot tertanam di binary. Tidak ada importer PDF otomatis,
 scraping tersembunyi atau bypass CAPTCHA. `math/big` menjaga integer rupiah presisi.
 
+## Fetch e-LHKPN untuk review
+
+```sh
+sh scripts/go.sh run ./cmd/elhkpn-fetch
+```
+
+Default hanya memeriksa akses halaman awal. Search portal memerlukan CAPTCHA;
+script tidak bypass login/CAPTCHA atau mengklaim bisa mengambil seluruh katalog.
+Untuk URL pengumuman HTML publik yang diketahui atau HTML tersimpan dari alur normal,
+gunakan [panduan fetch](docs/ELHKPN_FETCH.md). Dry-run default; `-save -out` hanya
+menulis kandidat lokal yang masih memerlukan review, bukan menambah data website.
+
 ## Verifikasi dan langkah lanjut
 
 ```sh

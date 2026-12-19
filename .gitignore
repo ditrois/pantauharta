@@ -13,3 +13,4 @@ data/.catalog-*.tmp
 storage/
 *.test
 coverage.out
+.local/
