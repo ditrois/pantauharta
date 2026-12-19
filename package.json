@@ -1,0 +1,14 @@
+{
+  "name": "pantauharta",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "start": "node scripts/serve.mjs",
+    "validate": "node scripts/import.mjs data/catalog.json",
+    "check": "npm test && npm run validate && npm run build"
+  }
+}

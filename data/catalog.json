@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "officials": [
+    {
+      "id": "gunawan-suswantoro-nhk458063",
+      "name": "Gunawan Suswantoro",
+      "identityBasis": "Nama dan NHK dicocokkan pada pengumuman resmi LHKPN 2019 yang diterbitkan Bawaslu. Jabatan hanya dinyatakan sesuai laporan historis."
+    }
+  ],
+  "reports": [
+    {
+      "id": "nhk458063-periodik-2019-20200312",
+      "officialId": "gunawan-suswantoro-nhk458063",
+      "year": 2019,
+      "submittedAt": "2020-03-12",
+      "kind": "Periodik",
+      "institution": "Badan Pengawas Pemilihan Umum",
+      "position": "Sekretaris Jenderal",
+      "assets": {
+        "land": "5187352900",
+        "transport": "268750000",
+        "movable": "75640000",
+        "securities": "1000000000",
+        "cash": "357160200",
+        "other": null
+      },
+      "assetTotal": "6888903100",
+      "debt": "500000000",
+      "netWorth": "6388903100",
+      "source": {
+        "url": "https://www.bawaslu.go.id/sites/default/files/Pengumuman_Harta_Kekayaan_LHKPN_Sekjen%202019.pdf",
+        "publisher": "Bawaslu — pengumuman LHKPN KPK",
+        "pages": [1, 2, 3],
+        "reviewedAt": "2026-12-19",
+        "note": "Data pilot historis, bukan posisi atau kekayaan terkini. Halaman 1: identitas, tahun dan tanggal; halaman 2: kategori, subtotal, utang, total bersih; halaman 3: catatan sumber. Harta lainnya bertanda ---- dipertahankan sebagai tidak dinyatakan, bukan angka nol."
+      }
+    }
+  ]
+}
