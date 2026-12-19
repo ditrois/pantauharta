@@ -9,7 +9,7 @@
 <link rel="icon" type="image/svg+xml" href="/assets/brand.svg"><link rel="stylesheet" href="{{.CSS}}"><script type="module" src="{{.JS}}"></script>
 <script type="application/ld+json" nonce="{{.Nonce}}">{{.Structured}}</script>
 </head>
-<body>
+<body{{if .AnalyticsID}} data-ga4-id="{{.AnalyticsID}}"{{end}}>
 <a class="skip-link" href="#main">Langsung ke konten</a>
 <header class="site-header"><div class="container header-inner">
 <a class="brand" href="/" aria-label="PantauHarta beranda"><img src="/assets/brand.svg" width="36" height="36" alt=""><span>Pantau<span>Harta</span><small>LAPORAN. SUMBER. KONTEKS.</small></span></a>
