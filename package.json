@@ -1,14 +1,13 @@
 {
   "name": "pantauharta",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
   "scripts": {
-    "build": "node scripts/build.mjs",
-    "test": "node --test",
-    "start": "node scripts/serve.mjs",
-    "validate": "node scripts/import.mjs data/catalog.json",
-    "check": "npm test && npm run validate && npm run build"
+    "build": "mkdir -p .build && sh scripts/go.sh build -trimpath -o .build/pantauharta .",
+    "test": "sh scripts/go.sh test -race ./...",
+    "start": "sh scripts/go.sh run .",
+    "validate": "sh scripts/go.sh run ./cmd/catalog-import data/catalog.json",
+    "check": "sh scripts/check.sh"
   }
 }

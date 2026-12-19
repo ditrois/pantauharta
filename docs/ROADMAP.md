@@ -8,6 +8,11 @@
 - [x] Guard identitas/periode, integer rupiah, null, subtotal/net, impor idempoten.
 - [x] Server baca-saja, headers keamanan dan template container non-root.
 - [x] Tes otomatis lokal dan pemeriksaan browser dasar.
+- [x] Migrasi ke Laravel for Go resmi, mengacu pada GumChord tanpa data privatnya.
+- [x] Pencarian/filter server-rendered tanpa JavaScript, metadata/canonical/JSON-LD,
+      sitemap/robots dan default-deny indexing. Halaman instansi + laporan per tahun.
+- [x] Desain baru desktop dan seluler; desktop/400px diinspeksi.
+- [x] Repository public sesuai keputusan pemilik; website tetap lokal.
 
 ## Sebelum dinyatakan selesai / live
 

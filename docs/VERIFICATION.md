@@ -2,6 +2,41 @@
 
 Issue induk: https://github.com/ditrois/general/issues/363
 
+## Update: Laravel Go, SEO dan desain
+
+Keputusan sesudah verifikasi awal: migrasikan ke framework resmi Laravel for Go,
+gunakan GumChord sebagai referensi dan buat repository public. Website tetap lokal.
+Runtime saat ini `go.laravel.com v0.4.0` (pin + go.sum), Go1.27.5. Runtime Node dan
+generator HTML lama sudah diganti, bukan ditumpuk sebagai dua aplikasi.
+
+- `go test -race ./...`: **56 test/subtest pass, 0 gagal**. `go vet ./...`,
+  dry-run importer Go dan CGO-free build juga lulus.
+- Validasi data/unknown/null/integer/konflik/histori/idempotensi tetap diuji.
+- Server-rendered search/filter, query escaping, tahun/instansi dan 404 diuji
+  tanpa JavaScript atau server eksternal.
+- Metadata unik, canonical configured-origin, JSON-LD valid dan CSP nonce diuji.
+- Local noindex + robots Disallow dan sitemap kosong diuji. Public-mode sitemap
+  diuji dengan service fixture, **bukan mengaktifkan indexing pada preview**.
+- Desktop dan responsive Chrome400px diinspeksi: beranda, menu native, search dan
+  kartu tersusun tanpa layout desktop dipaksakan ke mobile.
+- 320px breakpoint ada, tetapi pemeriksaan UI320 tidak tuntas karena Chrome
+  digunakan bersamaan. Jangan mengklaim audit seluruh perangkat/aksesibilitas.
+- Tidak ada runtime frontend/third-party font/tracker; aset difingerprint.
+- Referensi GumChord hanya pola arsitektur/SEO, tidak menyalin data privatnya.
+- Public share card PNG1200×630 dirender dari desain SVG sendiri (59.880bytes);
+  OG/Twitter menunjuk PNG, bukan format SVG yang tidak selalu didukung crawler.
+- Regresi tambahan: filter tahun/instansi mencakup histori, laporan beda jenis di
+  tahun sama tidak disembunyikan dan sitemap tidak menggandakan canonical URL;
+  13-record fixture memverifikasi pagination tanpa duplikasi. Semua fixture terisolasi.
+- 301 trailing slash terverifikasi; framework menormalisasi URL sebelum middleware,
+  jadi guard memakai original RequestURI. Query dan encoded-path safety dipertahankan.
+- Dockerfile sekarang build Go/non-root/scratch; container belum diuji karena
+  Docker CLI tidak tersedia. Tidak ada deploy/DNS/paid service/temporary runner.
+
+## Verifikasi historis sebelum migrasi (Node pilot)
+
+Catatan berikut dipertahankan sebagai histori, bukan hasil runtime saat ini.
+
 ## Hasil aktual
 
 - Commit aplikasi awal: `39c5ce2627ae9d0bc7c914f609ef5875ac3586f9`.

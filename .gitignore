@@ -7,3 +7,9 @@ data/.catalog.lock
 data/*.tmp
 test-results/
 .build-*/
+.build/
+data/*.lock
+data/.catalog-*.tmp
+storage/
+*.test
+coverage.out

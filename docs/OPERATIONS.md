@@ -1,5 +1,27 @@
 # Operasi / review data
 
+## Runtime saat ini
+
+Laravel Go resmi v0.4.0, mengikuti pola server-rendered/session-free GumChord.
+`sh scripts/check.sh` menjalankan race tests, vet, importer dry-run dan static Go
+binary build. `sh scripts/go.sh run .` mendengarkan loopback4173 secara default.
+Data/view/aset tertanam di binary. Rebuild/restart setelah perubahan reviewed.
+
+Impor Go mengganti CLI Node lama:
+
+```sh
+sh scripts/go.sh run ./cmd/catalog-import reviewed-batch.json
+sh scripts/go.sh run ./cmd/catalog-import -write reviewed-batch.json
+```
+
+Default dry-run, lock eksklusif `data/catalog.json.lock`, atomic rename/readback.
+Nilai uang memakai `math/big`, bukan float. Tidak ada public write API.
+
+SEO lokal tetap `SEO_INDEXABLE=false`; indexing hanya mungkin dengan flag eksplisit,
+production environment dan origin HTTPS non-loopback. Search/filter query, errors,
+ekspor selalu noindex. Sitemap lokal kosong, robots Disallow. Repository public
+tidak mengaktifkan website/indexing. Jangan percaya Host request sebagai canonical.
+
 ## Kontrak identitas dan angka
 
 1. Ambil pengumuman publik KPK atau salinan instansi resmi melalui cara akses
@@ -19,7 +41,7 @@
 6. Review subtotal dan net secara independen. Bila semua kategori diketahui,
    jumlah wajib sama; kategori null tidak dianggap nol walau subtotal diketahui.
    Sumber yang salah hitung tetap ditahan, bukan diperbaiki dengan tebakan.
-7. Dry-run dahulu, kemudian `--write`, review diff, jalankan tes dan build,
+7. Dry-run dahulu, kemudian `-write`, review diff, jalankan tes dan build,
    commit reviewed data. Impor identik tidak menambah baris atau menulis ulang.
    Impor konflik berhenti. Lock yang tertinggal harus diselidiki sebelum dilepas;
    jangan hapus lock bila operator lain masih mengimpor.
@@ -43,8 +65,8 @@ Belum ada domain/host tujuan untuk aplikasi ini yang ditetapkan pengguna.
 Jangan membeli domain, menambah biaya, menggunakan key aplikasi lain, memodifikasi
 server bersama atau menerobos deployment hold. Pilih rute deploy yang sah dulu.
 
-Artefak statis `dist/` dapat disajikan hosting statis dengan security headers
-yang setara, atau gunakan image Docker yang sudah disiapkan:
+Binary Go berisi snapshot data, views dan assets. Template Docker Go/scratch
+sudah disiapkan (bukan image yang sudah dijalankan). Contoh untuk operator nanti:
 
 ```sh
 docker build -t pantauharta:reviewed-commit .
@@ -67,7 +89,7 @@ Pilot noindex bukan kontrol akses: preview internet perlu autentikasi di proxy
 bila harus privat. Jangan menghilangkan noindex sebelum kriteria rilis terpenuhi.
 
 Rollback: gunakan image/commit reviewed sebelumnya; simpan katalog versi lama.
-Server memuat snapshot pada startup, jadi impor tidak mengubah proses yang sedang
+Snapshot tertanam saat build, jadi impor tidak mengubah proses yang sedang
 berjalan. Build dan restart/redeploy release reviewed untuk memperbarui hasil.
 Tidak ada database eksternal atau secret pada MVP; backup Git/catalog cukup
 untuk mereproduksi rilis. Log tidak boleh mencatat ekspor privat atau query pengguna.

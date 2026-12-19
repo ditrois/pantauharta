@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.Title}}</title><meta name="description" content="{{.Description}}"><meta name="robots" content="{{.Robots}}">
+{{if .Canonical}}<link rel="canonical" href="{{.Canonical}}"><meta property="og:url" content="{{.Canonical}}">{{end}}
+<meta name="theme-color" content="#143d32"><meta property="og:site_name" content="PantauHarta"><meta property="og:locale" content="id_ID"><meta property="og:type" content="website"><meta property="og:title" content="{{.Title}}"><meta property="og:description" content="{{.Description}}"><meta property="og:image" content="{{.Social}}"><meta property="og:image:alt" content="PantauHarta — laporan kekayaan, lengkap dengan konteks"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="{{.Title}}"><meta name="twitter:description" content="{{.Description}}">
+<meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="{{.Social}}">
+<link rel="icon" type="image/svg+xml" href="/assets/brand.svg"><link rel="stylesheet" href="{{.CSS}}"><script type="module" src="{{.JS}}"></script>
+<script type="application/ld+json" nonce="{{.Nonce}}">{{.Structured}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Langsung ke konten</a>
+<header class="site-header"><div class="container header-inner">
+<a class="brand" href="/" aria-label="PantauHarta beranda"><img src="/assets/brand.svg" width="36" height="36" alt=""><span>Pantau<span>Harta</span><small>LAPORAN. SUMBER. KONTEKS.</small></span></a>
+<nav class="desktop-nav" aria-label="Navigasi utama"><a href="/pejabat" {{if eq .Active "directory"}}aria-current="page"{{end}}>Jelajah pejabat</a><a href="/metodologi" {{if eq .Active "methodology"}}aria-current="page"{{end}}>Metodologi</a></nav>
+<a class="header-source" href="https://elhkpn.kpk.go.id/" target="_blank" rel="noopener noreferrer">Sumber e-LHKPN <span aria-hidden="true">↗</span></a>
+<details class="mobile-menu"><summary aria-label="Buka menu navigasi"><span aria-hidden="true">☰</span> Menu</summary><nav aria-label="Navigasi seluler"><a href="/pejabat">Jelajah pejabat</a><a href="/metodologi">Metodologi &amp; sumber</a><a href="https://elhkpn.kpk.go.id/" target="_blank" rel="noopener noreferrer">e-LHKPN KPK ↗</a></nav></details>
+</div></header>
+<main id="main" tabindex="-1">{{block "content" .}}{{end}}</main>
+<footer class="site-footer"><div class="container footer-top"><div><a class="brand" href="/"><img src="/assets/brand.svg" width="30" height="30" alt=""><span>Pantau<span>Harta</span></span></a><p>Angkanya terbuka.<br>Konteksnya tetap dijaga.</p></div><div class="footer-links"><a href="/pejabat">Jelajah pejabat</a><a href="/metodologi">Metodologi</a><a href="/metodologi#privasi">Privasi</a><a href="/metodologi#koreksi">Koreksi data</a><a href="/data/catalog.json" download>Unduh data pilot ↗</a></div><p class="footer-context">Inisiatif independen, bukan situs resmi KPK.<br>Data merupakan laporan mandiri, bukan hasil pemeriksaan kekayaan atau kesimpulan tindak pidana.</p></div><div class="container footer-bottom"><span>Dirancang untuk dapat ditelusuri.</span><span>LOCAL PILOT · BELUM DILUNCURKAN PUBLIK</span></div></footer>
+</body></html>

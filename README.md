@@ -1,68 +1,78 @@
 # PantauHarta
 
-Website pilot untuk menelusuri **laporan** kekayaan pejabat Indonesia, bukan
-menyimpulkan kekayaan sebenarnya atau integritas seseorang.
+Laporan kekayaan pejabat Indonesia, lengkap dengan sumber dan konteks.
+**Official Laravel for Go v0.4.0, Go 1.27.5+, server-rendered HTML.**
+Arsitektur mengacu pada GumChord: `bootstrap`, session-free catalogue routes,
+resource handlers, embedded views/assets, services, native Go tests.
 
-Issue induk dan seluruh progres: [ditrois/general#363](https://github.com/ditrois/general/issues/363).
-Repository private; belum diluncurkan publik. Nama kerja tidak meniru merek/aset Kawalharta.
-Keputusan pengguna 19 Desember 2026: **lokal saja dahulu**; deployment/domain
-ditunda. Jangan mengubah DNS, server bersama, atau mengaktifkan auto-deploy.
+Repository **public** atas instruksi pengguna. Website **lokal saja dahulu**.
+Progress: [General #363](https://github.com/ditrois/general/issues/363).
 
-## Jalankan
-
-Node.js 22 atau lebih baru. Tidak ada dependency npm pihak ketiga.
+## Jalankan lokal
 
 ```sh
-npm run check
-npm start
+sh scripts/check.sh
+sh scripts/go.sh run .
 ```
 
-Buka `http://127.0.0.1:4173`. Preview hanya loopback secara default. `HOST` dan
-`PORT` dapat dikonfigurasi pada lingkungan deployment, bukan dari request.
+Buka http://127.0.0.1:4173. Tidak ada database, akun atau secret yang perlu disiapkan
+untuk katalog read-only. Defaults: loopback, debug off, indexing off. Go runtime
+dapat dipilih dengan `PANTAUHARTA_GO=/path/to/go`; launcher memakai cache Go yang
+telah tersedia di Mac ini bila Go belum ada di PATH. Tidak menginstal runtime global.
+`npm run check`, `npm start`, `npm run build` adalah shortcut opsional, bukan runtime Node.
 
-## Yang sudah ada
+## UI dan SEO
 
-- Halaman jelajah dengan pencarian nama, filter instansi/tahun, dan pengurutan.
-- Profil dengan laporan historis, rincian enam kategori, subtotal, utang, total
-  bersih, identitas pembanding, tanggal/halaman dan tautan dokumen resmi.
-- Metodologi, batas cakupan, privasi, akses keyboard, responsif, download data.
-- Build HTML statis: konten/laporan tersedia tanpa JavaScript; filter interaktif
-  memerlukan JavaScript. Query pencarian dapat dibagikan/dimuat ulang.
-- Pipeline impor JSON yang ditinjau operator, default dry-run; duplicate-safe,
-  konflik ditolak, lock eksklusif, tulis temporer + rename dan readback.
-- HTTP server read-only dengan route allowlist, snapshot release di memori,
-  CSP/security headers, ETag, HEAD, health check dan graceful shutdown.
-- Dockerfile non-root, CI untuk tes/validasi/build. Tidak ada deploy otomatis,
-  credentials, akun admin publik, telemetry, atau akses tulis lewat HTTP.
+- Desain editorial khusus PantauHarta: tipografi besar, warna hijau/ivory, kartu
+  laporan nyata, proporsi aset, provenance, navigasi seluler native dan print styles.
+- Responsif 320/400/768/desktop; desktop dan 400px sudah diinspeksi di Chrome.
+  Breakpoint tersedia bukan klaim seluruh perangkat sudah diuji.
+- `/pejabat` mempunyai pencarian, filter instansi/tahun, sort dan pagination yang
+  **berfungsi tanpa JavaScript**. JS opsional hanya menutup menu dengan Escape.
+- URL profil, laporan per tahun, halaman instansi dan breadcrumb crawlable.
+- Title/description unik, canonical terkontrol origin (bukan Host request),
+  Open Graph, Twitter, WebSite/WebPage/BreadcrumbList/ProfilePage/Dataset JSON-LD.
+- Sitemap XML hanya berisi record yang benar-benar ada; `lastmod` memakai review
+  sumber yang sebenarnya. Search/filter query, ekspor dan error tidak diindeks.
+- Indexing default **off** pada meta, HTTP header, robots dan sitemap. Baru dapat
+  diaktifkan dengan `SEO_INDEXABLE=true` di environment production + HTTPS origin
+  setelah peluncuran disetujui. Repo public tidak berarti website siap diindeks.
+- Aset same-origin, fingerprint dan immutable cache yang sesuai; tanpa library UI,
+  third-party fonts, tracker, API eksternal, atau SSR Node process.
 
-## Data pilot
+## Data pilot dan batasan
 
-Satu pejabat/satu laporan: Gunawan Suswantoro, periodik 2019, disampaikan
-12 Maret 2020. Transkripsi kategori/total diperiksa terhadap [dokumen resmi
+Katalog hanya **satu pejabat/satu laporan historis**: Gunawan Suswantoro,
+periodik 2019, disampaikan 12 Maret 2020. Angka ditinjau dari [pengumuman resmi
 Bawaslu](https://www.bawaslu.go.id/sites/default/files/Pengumuman_Harta_Kekayaan_LHKPN_Sekjen%202019.pdf),
-halaman 1–3, pada 19 Desember 2026. Nama/jabatan hanya menurut laporan itu.
-Ini **bukan** dataset nasional maupun konfirmasi kekayaan/jabatan terkini.
-Tanda `----` pada kategori harta lain disimpan `null`, bukan angka nol.
+halaman 1–3, tanggal 19 Desember 2026. Kategori bertanda `----` tetap null, bukan nol.
+Tidak mengklaim katalog nasional, jabatan/kekayaan terkini, atau hasil audit.
+Tidak menyalin NIK, alamat rumah, keluarga, kontak atau lokasi rinci aset.
 
-Dokumen tidak disalin ke repo. Tidak menyimpan NIK, alamat rumah, kontak,
-keluarga atau lokasi rinci aset. Menambah field di luar skema ditolak;
-review manual tetap wajib agar teks bebas tidak memuat data pribadi.
-
-## Impor
+## Impor reviewed data
 
 ```sh
-node scripts/import.mjs /absolute/path/reviewed-batch.json
-node scripts/import.mjs /absolute/path/reviewed-batch.json --write
-npm run check
+sh scripts/go.sh run ./cmd/catalog-import reviewed-batch.json
+sh scripts/go.sh run ./cmd/catalog-import -write reviewed-batch.json
+sh scripts/check.sh
 git diff -- data/catalog.json
 ```
 
-Format batch sama dengan `data/catalog.json`; berisi identitas dan laporan baru
-yang telah dicocokkan dengan sumber resmi. Idempotensi berdasarkan ID, bukan
-nama; ID sama dengan data berbeda atau periode sama dengan ID lain ditolak.
-Perbaikan memerlukan tinjauan perubahan eksplisit di Git, tidak overwrite diam-diam.
-Git menyimpan histori rilis; **commit setelah impor sebelum deployment**.
-Tidak ada downloader/importer PDF otomatis atau scraper bypass CAPTCHA.
+Format sama dengan `data/catalog.json`. Dry-run default; write eksplisit memakai
+lock, validasi, atomic rename dan readback. ID identik idempoten; konflik identitas/
+periode/isi ditolak tanpa overwrite histori. Rebuild/restart setelah commit data
+reviewed karena snapshot tertanam di binary. Tidak ada importer PDF otomatis,
+scraping tersembunyi atau bypass CAPTCHA. `math/big` menjaga integer rupiah presisi.
 
-Lihat [operasi dan kriteria rilis](docs/OPERATIONS.md) dan
-[ruang lingkup lanjutan](docs/ROADMAP.md).
+## Verifikasi dan langkah lanjut
+
+```sh
+sh scripts/go.sh test -race ./...
+sh scripts/go.sh vet ./...
+CGO_ENABLED=0 sh scripts/go.sh build -o .build/pantauharta .
+```
+
+[Operasi](docs/OPERATIONS.md), [hasil verifikasi](docs/VERIFICATION.md),
+[roadmap](docs/ROADMAP.md). CI hanya check/build, tanpa deploy atau secrets.
+SEO teknis tidak menjamin ranking; perlu katalog resmi yang lebih luas dan proses
+koreksi publik sebelum peluncuran. Tidak ada DNS/server/biaya baru yang diubah.
