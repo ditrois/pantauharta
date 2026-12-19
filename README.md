@@ -5,6 +5,8 @@ menyimpulkan kekayaan sebenarnya atau integritas seseorang.
 
 Issue induk dan seluruh progres: [ditrois/general#363](https://github.com/ditrois/general/issues/363).
 Repository private; belum diluncurkan publik. Nama kerja tidak meniru merek/aset Kawalharta.
+Keputusan pengguna 19 Desember 2026: **lokal saja dahulu**; deployment/domain
+ditunda. Jangan mengubah DNS, server bersama, atau mengaktifkan auto-deploy.
 
 ## Jalankan
 

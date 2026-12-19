@@ -36,6 +36,9 @@
 
 ## Deployment yang belum dijalankan
 
+Keputusan pengguna 19 Desember 2026: **lewati deployment dahulu; lokal saja**.
+Contoh berikut persiapan dokumentasi, bukan langkah yang sedang dieksekusi.
+
 Belum ada domain/host tujuan untuk aplikasi ini yang ditetapkan pengguna.
 Jangan membeli domain, menambah biaya, menggunakan key aplikasi lain, memodifikasi
 server bersama atau menerobos deployment hold. Pilih rute deploy yang sah dulu.
