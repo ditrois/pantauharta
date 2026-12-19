@@ -1,13 +1,5 @@
 # PantauHarta
 
-Laporan kekayaan pejabat Indonesia, lengkap dengan sumber dan konteks.
-**Official Laravel for Go v0.4.0, Go 1.27.5+, server-rendered HTML.**
-Arsitektur mengacu pada GumChord: `bootstrap`, session-free catalogue routes,
-resource handlers, embedded views/assets, services, native Go tests.
-
-Repository **public** atas instruksi pengguna. Website **lokal saja dahulu**.
-Progress: [General #363](https://github.com/ditrois/general/issues/363).
-
 ## Jalankan lokal
 
 ```sh
