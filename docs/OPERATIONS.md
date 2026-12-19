@@ -22,6 +22,12 @@ production environment dan origin HTTPS non-loopback. Search/filter query, error
 ekspor selalu noindex. Sitemap lokal kosong, robots Disallow. Repository public
 tidak mengaktifkan website/indexing. Jangan percaya Host request sebagai canonical.
 
+`GA4_MEASUREMENT_ID` mengaktifkan pilihan analytics pada origin HTTPS produksi.
+Tag Google dimuat setelah pengunjung memilih **Izinkan analytics** pada halaman
+Metodologi bagian Privasi. Halaman dengan parameter URL tidak mengirim pengukuran.
+Gunakan stream PantauHarta Web dengan Enhanced measurement dimatikan, lalu cek
+kunjungan di Realtime setelah rilis. Pengaturan analytics terpisah dari indexing.
+
 ## Kontrak identitas dan angka
 
 1. Ambil pengumuman publik KPK atau salinan instansi resmi melalui cara akses

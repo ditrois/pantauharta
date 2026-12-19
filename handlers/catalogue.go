@@ -27,6 +27,7 @@ type Institution struct {
 type Page struct {
 	Title, Description, Canonical, BaseURL, Active, Heading, Intro, Query, Year, Sort, InstitutionFilter string
 	Nonce, Robots, CSS, JS, Social, Previous, Next, SearchPath, Updated                                  string
+	AnalyticsID                                                                                          string
 	Structured                                                                                           template.JS
 	Breadcrumbs                                                                                          []Breadcrumb
 	Cards                                                                                                []catalog.Card
@@ -46,7 +47,11 @@ func base(r *web.Request, title, description, path, active string) Page {
 	if s.Indexable && r.URL.RawQuery == "" {
 		robots = "index, follow, max-image-preview:large"
 	}
-	return Page{Title: title + " — PantauHarta", Description: description, Canonical: s.BaseURL + path, BaseURL: s.BaseURL, Active: active, Robots: robots, Nonce: rand.Text(), CSS: assets.URL("style.css"), JS: assets.URL("app.mjs"), Social: s.BaseURL + "/assets/social.png", Breadcrumbs: []Breadcrumb{{"Beranda", s.BaseURL + "/"}}}
+	p := Page{Title: title + " — PantauHarta", Description: description, Canonical: s.BaseURL + path, BaseURL: s.BaseURL, Active: active, Robots: robots, Nonce: rand.Text(), CSS: assets.URL("style.css"), JS: assets.URL("app.mjs"), Social: s.BaseURL + "/assets/social.png", Breadcrumbs: []Breadcrumb{{"Beranda", s.BaseURL + "/"}}}
+	if r.URL.RawQuery == "" {
+		p.AnalyticsID = s.AnalyticsID
+	}
+	return p
 }
 func render(view string, p Page) *web.Response {
 	graph := []any{map[string]any{"@type": "WebSite", "@id": p.BaseURL + "/#website", "url": p.BaseURL + "/", "name": "PantauHarta", "inLanguage": "id-ID"}, map[string]any{"@type": "WebPage", "@id": p.Canonical + "#page", "url": p.Canonical, "name": p.Title, "description": p.Description, "inLanguage": "id-ID", "isPartOf": map[string]string{"@id": p.BaseURL + "/#website"}}}
@@ -65,7 +70,13 @@ func render(view string, p Page) *web.Response {
 	}
 	raw, _ := json.Marshal(map[string]any{"@context": "https://schema.org", "@graph": graph})
 	p.Structured = template.JS(raw)
-	return web.View(view, p).WithHeader("X-Robots-Tag", p.Robots).WithHeader("Content-Security-Policy", strings.Replace(middleware.CSP, "script-src 'self'", "script-src 'self' 'nonce-"+p.Nonce+"'", 1))
+	csp := strings.Replace(middleware.CSP, "script-src 'self'", "script-src 'self' 'nonce-"+p.Nonce+"'", 1)
+	if p.AnalyticsID != "" {
+		csp = strings.Replace(csp, "script-src 'self'", "script-src 'self' https://www.googletagmanager.com", 1)
+		csp = strings.Replace(csp, "connect-src 'self'", "connect-src 'self' https://*.google-analytics.com https://www.googletagmanager.com", 1)
+		csp = strings.Replace(csp, "img-src 'self'", "img-src 'self' https://*.google-analytics.com https://www.googletagmanager.com", 1)
+	}
+	return web.View(view, p).WithHeader("X-Robots-Tag", p.Robots).WithHeader("Content-Security-Policy", csp)
 }
 func populate(p *Page, c catalog.Catalog) {
 	p.OfficialCount = len(c.Search(catalog.Filters{}))
@@ -249,6 +260,7 @@ func Methodology(r *web.Request) *web.Response {
 func NotFound(r *web.Request) *web.Response {
 	p := base(r, "Halaman tidak ditemukan", "Halaman ini tidak tersedia. Kembali ke jelajah laporan resmi dalam katalog PantauHarta.", "/", "none")
 	p.Canonical = ""
+	p.AnalyticsID = ""
 	p.Robots = "noindex, follow"
 	return render("notfound", p).WithStatus(404)
 }

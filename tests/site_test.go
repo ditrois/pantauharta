@@ -76,6 +76,38 @@ func TestSearchEscapingAndCanonical(t *testing.T) {
 		t.Fatal("search query canonical leaked")
 	}
 }
+
+func TestAnalyticsOnlyOnConfiguredCanonicalProductionPages(t *testing.T) {
+	for _, test := range []struct {
+		name, env, origin, id string
+		active                bool
+	}{
+		{"production", "production", "https://pantauharta.ditrois.com", "G-TEST123456", true},
+		{"local", "local", "https://pantauharta.ditrois.com", "G-TEST123456", false},
+		{"loopback", "production", "https://127.0.0.1", "G-TEST123456", false},
+		{"unset", "production", "https://pantauharta.ditrois.com", "", false},
+		{"invalid", "production", "https://pantauharta.ditrois.com", "G-INVALID\"", false},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			c := laraveltest.New(t, bootstrap.Options(), laraveltest.Env(map[string]string{
+				"APP_ENV": test.env, "APP_URL": test.origin, "APP_DEBUG": "false", "DATABASE_URL": "",
+				"OTEL_SDK_DISABLED": "true", "SEO_INDEXABLE": "false", "GA4_MEASUREMENT_ID": test.id,
+			}))
+			response := c.Get(test.origin + "/").AssertOK().AssertHeader("X-Robots-Tag", "noindex, follow")
+			if strings.Contains(response.Body, "data-ga4-id=") != test.active ||
+				strings.Contains(response.Header.Get("Content-Security-Policy"), "https://www.googletagmanager.com") != test.active {
+				t.Fatalf("unexpected analytics configuration for %s", test.name)
+			}
+			if test.active {
+				c.Get(test.origin + "/metodologi").AssertOK().AssertSee("analytics-preference")
+				c.Get(test.origin + "/pejabat?q=gunawan").AssertOK().AssertDontSee("data-ga4-id=")
+				c.Get(test.origin + "/missing").AssertStatus(404).AssertDontSee("data-ga4-id=")
+				c.Get(test.origin + "/sitemap.xml").AssertOK().AssertDontSee("<loc>")
+			}
+		})
+	}
+}
+
 func TestPublicSitemapContainsOnlyRealCanonicalPages(t *testing.T) {
 	c := client(t)
 	s := services.From(c.Context())
